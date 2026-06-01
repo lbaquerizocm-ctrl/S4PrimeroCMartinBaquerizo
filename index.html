@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本街レストラン - Cyberpunk Sushi</title>
+    <style>
+        /* --- ESTILOS GLOBALES & VARIABLES CYBERPUNK --- */
+        :root {
+            --bg-color: #05050a;
+            --neon-pink: #ff007f;
+            --neon-cyan: #00f3ff;
+            --neon-purple: #9400d3;
+            --text-color: #ffffff;
+            --font-cyber: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-cyber);
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(255, 0, 127, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* --- TRADUCCIONES SUBTERRÁNEAS (ESPAÑOL) --- */
+        .es-sub {
+            display: block;
+            font-size: 0.45em;
+            color: rgba(255, 255, 255, 0.5);
+            text-shadow: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            font-weight: normal;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            border-bottom: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan);
+            background: rgba(5, 5, 10, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+            animation: flicker 3s infinite alternate;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        nav a:hover {
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px dashed var(--neon-purple);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            text-shadow: 0 0 20px var(--neon-cyan);
+            margin-bottom: 10px;
+        }
+
+        .branch-title {
+            font-size: 1.5rem;
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        /* --- MASCOTA DINÁMICA (PULPO CYBER) --- */
+        .octopus-mascot {
+            width: 100px;
+            height: 100px;
+            margin-top: 20px;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 15px var(--neon-pink));
+        }
+
+        /* --- SECCIÓN DINÁMICA DE MENÚ --- */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 50px 0 30px;
+            text-shadow: 0 0 10px var(--neon-purple);
+        }
+
+        .menu-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .menu-card {
+            background: rgba(20, 20, 35, 0.7);
+            border: 1px solid var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+            width: 280px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px var(--neon-cyan), inset 0 0 10px rgba(0, 243, 255, 0.4);
+        }
+
+        .menu-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: var(--neon-pink);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        /* --- SECCIÓN CONTACTO --- */
+        #contact {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: rgba(15, 15, 25, 0.8);
+            border: 2px solid var(--neon-pink);
+            box-shadow: 0 0 15px var(--neon-pink);
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background: #000;
+            border: 1px solid var(--neon-purple);
+            color: #fff;
+            font-family: var(--font-cyber);
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            text-shadow: 0 0 5px var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 25px var(--neon-cyan);
+        }
+
+        /* --- SECCIÓN UBICACIÓN --- */
+        #location {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .map-mock {
+            width: 100%;
+            height: 350px;
+            background: repeating-linear-gradient(45deg, #111, #111 10px, #1a1a2e 10px, #1a1a2e 20px);
+            border: 2px solid var(--neon-purple);
+            box-shadow: 0 0 20px var(--neon-purple);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-mock::before {
+            content: "NIGHT CITY - NEON DISTRICT / 日本のストリート";
+            color: var(--neon-cyan);
+            font-size: 1.2rem;
+            text-shadow: 0 0 8px var(--neon-cyan);
+            z-index: 2;
+        }
+
+        .map-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--neon-pink);
+            border-radius: 50%;
+            box-shadow: 0 0 20px 10px var(--neon-pink);
+            animation: pulse 1.5s infinite;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+            }
+            20%, 24%, 55% {        
+                text-shadow: none;
+                color: rgba(255,255,255,0.2);
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                日本街レストラン
+                <span class="es-sub">Restaurante Calle Japón</span>
+            </div>
+            <nav>
+                <a href="#menu">メニュー <span class="es-sub">Menú</span></a>
+                <a href="#contact">連絡先 <span class="es-sub">Contacto</span></a>
+                <a href="#location">位置 <span class="es-sub">Ubicación</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <h1 class="hero-title">日本街レストラン</h1>
+        <h2 class="branch-title">支店: 日本のストリート <span class="es-sub" style="font-size: 0.6em; color: #fff;">Sucursal: Calle de Japón</span></h2>
+        
+        <svg class="octopus-mascot" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="40" r="25" fill="#ff007f" />
+            <circle cx="40" cy="35" r="4" fill="#00f3ff" />
+            <circle cx="60" cy="35" r="4" fill="#00f3ff" />
+            <path d="M 45 48 Q 50 53 55 48" stroke="#00f3ff" stroke-width="3" fill="none" />
+            <path d="M 30 60 Q 20 75 25 85" stroke="#ff007f" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M 43 63 Q 40 80 45 90" stroke="#ff007f" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M 57 63 Q 60 80 55 90" stroke="#ff007f" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M 70 60 Q 80 75 75 85" stroke="#ff007f" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">サイバーメニュー <span class="es-sub">Cyber Menú (Distribución)</span></h2>
+        <div class="menu-container" id="menu-gallery">
+            </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title" style="margin-top:0;">情報伝達 <span class="es-sub">Formulario de Contacto</span></h2>
+        <form id="cyber-form">
+            <div class="form-group">
+                <label>氏名 <span class="es-sub">Nombre Completo</span></label>
+                <input type="text" id="name" required placeholder="NOME_01">
+            </div>
+            <div class="form-group">
+                <label>電子メール <span class="es-sub">Correo Electrónico</span></label>
+                <input type="email" id="email" required placeholder="USER@CYBER.NET">
+            </div>
+            <div class="form-group">
+                <label>メッセージ <span class="es-sub">Mensaje Encriptado</span></label>
+                <textarea id="message" rows="4" required placeholder="DATA_TRANSMISSION..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">送信 <span class="es-sub">Enviar Señal</span></button>
+        </form>
+    </section>
+
+    <section id="location">
+        <h2 class="section-title">アクセス <span class="es-sub">Ubicación de la Sucursal</span></h2>
+        <p style="margin-bottom: 20px; color: var(--neon-cyan);">日本のストリート支店 — ネオンディストリクト 404号街</p>
+        <div class="map-mock">
+            <div class="map-dot" style="top: 40%; left: 60%;"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 日本街レストラン (日本のストリート). ALL RIGHTS RESERVED. PROTOCOL_OCTOPUS_CONNECTED.</p>
+    </footer>
+
+    <script>
+        // 1. Datos del menú dinámico (Base de Datos simulada)
+        const sushiMenu = [
+            { kanji: "ネオン・まき", roma: "Neon Maki", es: "Maki de Salmón Fluorescente", price: "¥1,200" },
+            { kanji: "サイバー・にぎり", roma: "Cyber Nigiri", es: "Nigiri de Atún Premium", price: "¥1,500" },
+            { kanji: "タコ・プレシジョン", roma: "Tako Precision", es: "Sashimi de Pulpo de la Casa", price: "¥1,800" },
+            { kanji: "プロトコル・ロール", roma: "Protocol Roll", es: "Uramaki Especial de Distribución", price: "¥2,000" }
+        ];
+
+        // 2. Cargar menú dinámicamente
+        const menuGallery = document.getElementById('menu-gallery');
+        
+        sushiMenu.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'menu-card';
+            card.innerHTML = `
+                <h3>${item.kanji}</h3>
+                <span style="color: var(--neon-cyan); font-size:0.8rem;">${item.roma}</span>
+                <span class="es-sub">${item.es}</span>
+                <div class="price">${item.price}</div>
+            `;
+            
+            // Interactividad al hacer click en los productos
+            card.addEventListener('click', () => {
+                alert(`[SYSTEM] pedido añadido: ${item.roma} (${item.es}) listo para distribución.`);
+            });
+            
+            menuGallery.appendChild(card);
+        });
+
+        // 3. Control dinámico del Formulario de Contacto
+        document.getElementById('cyber-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            
+            // Alerta simulada con estilo Cyberpunk
+            alert(`【通信成功 - TRANSMISIÓN EXITOSA】\nありがとうございました ${name}. Tus datos han sido enviados a la central de 日本街レストラン.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
